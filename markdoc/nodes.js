@@ -1,8 +1,14 @@
+import { DocLink } from "@/components/DocLink"
 import { nodes as defaultNodes } from "@markdoc/markdoc"
 
 const nodes = {
   document: {
     render: undefined,
+  },
+  // Markdown links, [text](href). The {% link %} tag in tags.js uses the same component.
+  link: {
+    ...defaultNodes.link,
+    render: DocLink,
   },
   th: {
     ...defaultNodes.th,

@@ -25,7 +25,7 @@ Create a new test case test.
   - `start_at` (string, optional) - Start date and time of test. Default: within the next full hour
   - `duration` (string, optional) - Duration of the test in hours
   - `report_language` (ReportLanguage, optional) - Language for bug reports
-  - `requirements` (array[Requirement Create], optional) - Device requirements
+  - `requirements` (array, optional) - Device requirements. See [Requirements](/docs/api/requirements). If you leave it out, the default requirements of the product are used
   - `test_cases` (array[TestCase Create], required) - Array of test cases
   - `test_environment` (TestEnvironment Create, required) - Test environment
 
@@ -64,13 +64,7 @@ Returns the created test case test object.
 
 ### Building the requirements array
 
-Use `requirements` to target devices/platforms exactly. A requirement is a small object with a `type` and `value` (and sometimes additional keys), and you can pass multiple to combine filters.
-
-- Device types: `{ "type": "device_type", "value": "desktop" }`, `{ "type": "device_type", "value": "mobile" }`
-- Operating systems: `{ "type": "os", "value": "ios" }`, `{ "type": "os", "value": "android" }`, `{ "type": "os", "value": "windows" }`, `{ "type": "os", "value": "macos" }`
-- OS versions: `{ "type": "os_version", "value": ">=17" }`, `{ "type": "os_version", "value": "13" }`
-- Browsers: `{ "type": "browser", "value": "chrome" }`, `{ "type": "browser", "value": "safari" }`
-- Locales: `{ "type": "locale", "value": "de-DE" }`
+Use `requirements` to choose the devices, operating systems, and browsers to test on. Each requirement takes IDs from the [Devices API](/docs/devices-api/overview).
 
 Example:
 
@@ -81,9 +75,11 @@ Example:
   "test_case_test": {
     "test_title": "Checkout - iOS Safari",
     "requirements": [
-      { "type": "device_type", "value": "mobile" },
-      { "type": "os", "value": "ios" },
-      { "type": "browser", "value": "safari" }
+      {
+        "category": { "id": 2 },
+        "operating_system": { "id": 2 },
+        "browsers": [{ "id": 3 }]
+      }
     ],
     "test_cases": [{ "id": 1 }],
     "test_environment": { "title": "Staging", "url": "https://staging.example.com" }
@@ -93,4 +89,4 @@ Example:
 
 {% /code %}
 
-See the dedicated [Requirements](/docs/api/requirements) page for full details and allowed values.
+See [Requirements](/docs/api/requirements) for all requirement fields and more examples.

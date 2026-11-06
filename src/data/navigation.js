@@ -1,29 +1,68 @@
-// Keeps API Reference pages alphabetical without manual ordering.
+// Sorts a group's links alphabetically, so new pages can be added in any order.
 const sortByTitle = (links) => [...links].sort((a, b) => a.title.localeCompare(b.title))
 
+// A link with `children` or `groups` expands in the sidebar. With an `href`, it is also a
+// page, and clicking it opens that page; without one, clicking it only expands it.
+// `children` are listed in the order given. `groups` come after them, each under a small
+// label, such as the endpoint pages under "Resources".
 const navigation = [
   {
     title: "API Reference",
     links: [
-      { title: "Getting Started", href: "/docs/api/getting-started" },
-      { title: "Authentication", href: "/docs/api/authentication" },
-      ...sortByTitle([
-        { title: "Products", href: "/docs/api/products" },
-        { title: "Features", href: "/docs/api/features" },
-        { title: "User Stories", href: "/docs/api/user-stories" },
-        { title: "User Story Version Executions", href: "/docs/api/user-story-version-executions" },
-        { title: "Test Environments", href: "/docs/api/test-environments" },
-        { title: "Binary Apps", href: "/docs/api/binary-apps" },
-        { title: "Exploratory Tests", href: "/docs/api/exploratory-tests" },
-        { title: "Test Templates", href: "/docs/api/test-templates" },
-        { title: "Bugs", href: "/docs/api/bugs" },
-        { title: "Custom Bug Export Connections", href: "/docs/api/connections" },
-        { title: "Bug Report Confirmations", href: "/docs/api/bug-report-confirmations" },
-        { title: "Bug Fix Confirmations", href: "/docs/api/bug-fix-confirmations" },
-        { title: "Access Claims", href: "/docs/api/access-claims" },
-        { title: "Test Cases", href: "/docs/api/test-cases" },
-        { title: "Test Case Tests", href: "/docs/api/test-case-tests" },
-      ]),
+      {
+        title: "Customer API",
+        children: [
+          { title: "Overview", href: "/docs/api/overview" },
+          { title: "Getting Started", href: "/docs/api/getting-started" },
+          { title: "Authentication", href: "/docs/api/authentication" },
+          { title: "Requirements", href: "/docs/api/requirements" },
+        ],
+        groups: [
+          {
+            title: "Resources",
+            links: sortByTitle([
+              { title: "Products", href: "/docs/api/products" },
+              { title: "Features", href: "/docs/api/features" },
+              { title: "User Stories", href: "/docs/api/user-stories" },
+              {
+                title: "User Story Version Executions",
+                href: "/docs/api/user-story-version-executions",
+              },
+              { title: "Test Environments", href: "/docs/api/test-environments" },
+              { title: "Binary Apps", href: "/docs/api/binary-apps" },
+              { title: "Exploratory Tests", href: "/docs/api/exploratory-tests" },
+              { title: "Test Templates", href: "/docs/api/test-templates" },
+              { title: "Bugs", href: "/docs/api/bugs" },
+              { title: "Custom Bug Export Connections", href: "/docs/api/connections" },
+              { title: "Bug Report Confirmations", href: "/docs/api/bug-report-confirmations" },
+              { title: "Bug Fix Confirmations", href: "/docs/api/bug-fix-confirmations" },
+              { title: "Access Claims", href: "/docs/api/access-claims" },
+              { title: "Test Cases", href: "/docs/api/test-cases" },
+              { title: "Test Case Tests", href: "/docs/api/test-case-tests" },
+            ]),
+          },
+        ],
+      },
+      {
+        title: "Devices API",
+        children: [{ title: "Overview", href: "/docs/devices-api/overview" }],
+        groups: [
+          {
+            title: "Resources",
+            links: sortByTitle([
+              { title: "Categories", href: "/docs/devices-api/categories" },
+              { title: "Operating Systems", href: "/docs/devices-api/operating-systems" },
+              {
+                title: "Operating System Versions",
+                href: "/docs/devices-api/operating-system-versions",
+              },
+              { title: "Browsers", href: "/docs/devices-api/browsers" },
+              { title: "Vendors", href: "/docs/devices-api/vendors" },
+              { title: "Devices", href: "/docs/devices-api/devices" },
+            ]),
+          },
+        ],
+      },
     ],
   },
 

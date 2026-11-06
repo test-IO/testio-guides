@@ -244,7 +244,7 @@ See [Bugs](/docs/api/bugs) for all bug management operations.
 
 ## Next Steps
 
-- Review [API Overview](/docs/api/overview) for all available resources
+- Review [Customer API Overview](/docs/api/overview) for all available resources
 - Check [Test Environments](/docs/api/test-environments) for advanced configuration
 - Explore [Features](/docs/api/features) for detailed test planning
 - Learn about [Bug Report Confirmations](/docs/api/bug-report-confirmations) to request additional information from testers
@@ -424,7 +424,7 @@ For quick feedback, use `testing_type: "rapid"` with a 2-hour duration:
 
 ## Additional Resources
 
-- [API Overview](/docs/api/overview) - Complete API reference
+- [Customer API Overview](/docs/api/overview) - Complete API reference
 - [Test IO Help Center](https://help.test.io/en/) - Platform documentation and FAQs
 - [Authentication](/docs/api/authentication) - Detailed authentication guide
 - [Bugs](/docs/api/bugs) - Complete bug management reference
