@@ -19,7 +19,7 @@ Create a new bug report confirmation.
 - `bug_id` (number, required) - Bug ID
 - `section_id` (number, optional) - Section ID
 - `allow_device_clouds` (boolean, optional, default: false) - Allow device clouds
-- `requirements` (array, **required**) - Device requirements. See [Requirements](/docs/api/requirements)
+- `requirements` (array, **required**) - Device requirements. See [Building Requirements](/docs/api/requirements)
 - `bug_report_confirmation_requirement_attributes` (object, required) - Requirement attributes
   - `screen_size_enabled` (boolean, optional) - Enable screen size requirement
   - `browser_version_enabled` (boolean, optional) - Enable browser version requirement

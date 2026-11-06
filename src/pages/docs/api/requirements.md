@@ -1,5 +1,5 @@
 ---
-title: Requirements
+title: Building Requirements
 description: Define which devices, operating systems, and browsers to test on
 ---
 

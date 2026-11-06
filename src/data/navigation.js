@@ -15,7 +15,7 @@ const navigation = [
           { title: "Overview", href: "/docs/api/overview" },
           { title: "Getting Started", href: "/docs/api/getting-started" },
           { title: "Authentication", href: "/docs/api/authentication" },
-          { title: "Requirements", href: "/docs/api/requirements" },
+          { title: "Building Requirements", href: "/docs/api/requirements" },
           {
             title: "Resources",
             defaultExpanded: true,

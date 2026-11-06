@@ -608,4 +608,4 @@ The `requirements` array allows you to specify device targeting for your test. E
 
 Example: To find iOS devices, look up the ID of iOS with [List operating systems](/docs/devices-api/operating-systems#list-operating-systems), then pass it to [List devices](/docs/devices-api/devices#list-devices) as `filter[operating_system]` and use the returned IDs in your requirements array. See [Example: build a requirement](/docs/devices-api/overview#example-build-a-requirement) for a full walkthrough.
 
-See [Requirements](/docs/api/requirements) for more examples.
+See [Building Requirements](/docs/api/requirements) for more examples.

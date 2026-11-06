@@ -48,7 +48,7 @@ For detailed authentication information, see the [Authentication](/docs/api/auth
 | [User Stories](/docs/api/user-stories)                                   | Expected behavior, from a user's point of view, that testers confirm                        |
 | [User Story Version Executions](/docs/api/user-story-version-executions) | Results of testers checking your user stories, such as passed, failed, or blocked           |
 
-To choose the devices, operating systems, and browsers for a test or confirmation, see [Requirements](/docs/api/requirements).
+To choose the devices, operating systems, and browsers for a test or confirmation, see [Building Requirements](/docs/api/requirements).
 
 ## Response Format
 
