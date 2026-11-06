@@ -1,4 +1,4 @@
-import { getChildLinks, isLinkInChildren } from "./helpers"
+import { isLinkInChildren } from "./helpers"
 
 /**
  * Scrolls to an anchor element on the page
@@ -53,7 +53,7 @@ export function findCurrentSection(navigation, pathname) {
       if (link.href === pathname) {
         return { section: navSection, childSection: null }
       }
-      if (isLinkInChildren(getChildLinks(link), pathname)) {
+      if (link.children && isLinkInChildren(link.children, pathname)) {
         childSection = link
         // Don't break - continue to check if there's a direct match elsewhere
       }

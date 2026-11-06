@@ -1,10 +1,10 @@
-// Sorts a group's links alphabetically, so new pages can be added in any order.
+// Sorts links alphabetically, so new pages can be added in any order.
 const sortByTitle = (links) => [...links].sort((a, b) => a.title.localeCompare(b.title))
 
-// A link with `children` or `groups` expands in the sidebar. With an `href`, it is also a
-// page, and clicking it opens that page; without one, clicking it only expands it.
-// `children` are listed in the order given. `groups` come after them, each under a small
-// label, such as the endpoint pages under "Resources".
+// An item is either a page, with an `href`, or an expandable item, with `children` and no
+// `href`. Clicking an expandable item only expands or collapses it; to give it a page of its
+// own, add that page as its first child. It starts collapsed unless it contains the current
+// page, or has `defaultExpanded: true`.
 const navigation = [
   {
     title: "API Reference",
@@ -16,11 +16,10 @@ const navigation = [
           { title: "Getting Started", href: "/docs/api/getting-started" },
           { title: "Authentication", href: "/docs/api/authentication" },
           { title: "Requirements", href: "/docs/api/requirements" },
-        ],
-        groups: [
           {
             title: "Resources",
-            links: sortByTitle([
+            defaultExpanded: true,
+            children: sortByTitle([
               { title: "Products", href: "/docs/api/products" },
               { title: "Features", href: "/docs/api/features" },
               { title: "User Stories", href: "/docs/api/user-stories" },
@@ -45,11 +44,12 @@ const navigation = [
       },
       {
         title: "Devices API",
-        children: [{ title: "Overview", href: "/docs/devices-api/overview" }],
-        groups: [
+        children: [
+          { title: "Overview", href: "/docs/devices-api/overview" },
           {
             title: "Resources",
-            links: sortByTitle([
+            defaultExpanded: true,
+            children: sortByTitle([
               { title: "Categories", href: "/docs/devices-api/categories" },
               { title: "Operating Systems", href: "/docs/devices-api/operating-systems" },
               {
@@ -71,14 +71,14 @@ const navigation = [
     links: [
       {
         title: "Jira Cloud Add-On",
-        href: "/docs/jira_plugins/cloud",
         children: [
+          { title: "Overview", href: "/docs/jira_plugins/cloud" },
           { title: "Installation", href: "/docs/jira_cloud/installation" },
           { title: "Authentication", href: "/docs/jira_cloud/authentication" },
           {
             title: "Configuration",
-            href: "/docs/jira_cloud/configuration",
             children: [
+              { title: "Set Up Configuration", href: "/docs/jira_cloud/configuration" },
               {
                 title: "Custom Field",
                 href: "/docs/jira_cloud/custom_field",
@@ -92,8 +92,8 @@ const navigation = [
           },
           {
             title: "Test IO Bugs: Bug Triage",
-            href: "/docs/jira_cloud/test_io_bugs_triage",
             children: [
+              { title: "Overview", href: "/docs/jira_cloud/test_io_bugs_triage" },
               { title: "Accept Test IO Bug", href: "/docs/jira_cloud/accept_bug" },
               {
                 title: "Reject Test IO Bug",
@@ -130,14 +130,14 @@ const navigation = [
       },
       {
         title: "Jira Data Center",
-        href: "/docs/jira_plugins/server",
         children: [
+          { title: "Overview", href: "/docs/jira_plugins/server" },
           { title: "Installation", href: "/docs/jira_server/installation" },
           { title: "Connection", href: "/docs/jira_server/connection" },
           {
             title: "Configuration",
-            href: "/docs/jira_server/configuration",
             children: [
+              { title: "Set Up Configuration", href: "/docs/jira_server/configuration" },
               {
                 title: "Custom Field",
                 href: "/docs/jira_server/custom_field",
@@ -154,8 +154,8 @@ const navigation = [
           { title: "Maintenance", href: "/docs/jira_server/maintenance" },
           {
             title: "Test IO Bugs: Received Bugs and All Bugs",
-            href: "/docs/jira_server/bugs_preview_modes",
             children: [
+              { title: "Overview", href: "/docs/jira_server/bugs_preview_modes" },
               { title: "Accept Test IO Bug", href: "/docs/jira_server/accept_bug" },
               { title: "Reject Test IO Bug", href: "/docs/jira_server/reject_bug" },
               {

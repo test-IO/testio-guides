@@ -180,7 +180,7 @@ export function Layout({ children, title, tableOfContents }) {
           <div className="absolute inset-y-0 right-0 w-[50vw] bg-slate-50 dark:hidden" />
           <div className="absolute top-16 right-0 bottom-0 hidden h-12 w-px bg-linear-to-t from-slate-800 dark:block" />
           <div className="absolute top-28 right-0 bottom-0 hidden w-px bg-slate-800 dark:block" />
-          <div className="sticky top-18 -ml-0.5 h-[calc(100vh-4.5rem)] scrollbar-thin [scrollbar-color:rgba(71,85,105,0.5)_rgba(30,41,59,0.5)] overflow-x-hidden overflow-y-auto pt-4 pb-16 pl-0.5 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-0 [&::-webkit-scrollbar-thumb]:bg-slate-600/50 [&::-webkit-scrollbar-track]:bg-slate-800/50">
+          <div className="sticky top-18 -ml-1 h-[calc(100vh-4.5rem)] scrollbar-thin [scrollbar-color:rgba(71,85,105,0.5)_rgba(30,41,59,0.5)] overflow-x-hidden overflow-y-auto pt-4 pb-16 pl-1 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-0 [&::-webkit-scrollbar-thumb]:bg-slate-600/50 [&::-webkit-scrollbar-track]:bg-slate-800/50">
             <Navigation navigation={navigation} main={main} className="w-64 pr-8" />
           </div>
         </div>

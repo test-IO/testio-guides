@@ -10,7 +10,7 @@
 }
 
 :not(pre) code {
-  @apply border border-gray-300 bg-gray-50 px-0.5 dark:border-gray-700 dark:bg-gray-800;
+  @apply rounded-sm border border-gray-300 bg-gray-50 px-0.5 dark:border-gray-700 dark:bg-gray-800;
 }
 
 .callout code {
