@@ -71,6 +71,36 @@ html {
   scroll-padding-top: 5rem; /* 4.5rem header + some padding */
 }
 
+/* Thin scrollbar for the navigation sidebar and the "On this page" column.
+   Light: slate-400 thumb on slate-200 track; dark: slate-600 thumb on slate-800 track (all 50%). */
+@utility side-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.5) rgb(226 232 240 / 0.5);
+
+  &::-webkit-scrollbar {
+    width: 0.5rem;
+  }
+  &::-webkit-scrollbar-thumb {
+    border: 0;
+    border-radius: 9999px;
+    background-color: rgb(148 163 184 / 0.5);
+  }
+  &::-webkit-scrollbar-track {
+    background-color: rgb(226 232 240 / 0.5);
+  }
+
+  @variant dark {
+    scrollbar-color: rgb(71 85 105 / 0.5) rgb(30 41 59 / 0.5);
+
+    &::-webkit-scrollbar-thumb {
+      background-color: rgb(71 85 105 / 0.5);
+    }
+    &::-webkit-scrollbar-track {
+      background-color: rgb(30 41 59 / 0.5);
+    }
+  }
+}
+
 /* Screen reader only / visually hidden - keeps element in flow for anchor links */
 .sr-only-anchor {
   position: absolute;

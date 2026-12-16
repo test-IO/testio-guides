@@ -45,10 +45,11 @@ function Header({ main, navigation, isHomePage }) {
   return (
     <header
       className={clsx(
-        "sticky top-0 z-50 flex flex-wrap items-center justify-between bg-white px-4 py-5 shadow-md shadow-slate-900/5 transition duration-500 sm:px-6 lg:px-8 dark:shadow-none",
+        "sticky top-0 z-50 flex flex-wrap items-center justify-between px-4 py-5 transition duration-500 sm:px-6 lg:px-8",
+        // Transparent at the top of the page; translucent and blurred once scrolled
         isScrolled
-          ? "dark:bg-slate-900/95 dark:backdrop-blur-sm dark:[@supports(backdrop-filter:blur(0))]:bg-slate-900/75"
-          : "dark:bg-transparent"
+          ? "bg-white/95 backdrop-blur-sm dark:bg-slate-900/95 [@supports(backdrop-filter:blur(0))]:bg-white/75 dark:[@supports(backdrop-filter:blur(0))]:bg-slate-900/75"
+          : "bg-transparent"
       )}
     >
       <div className="mr-6 flex lg:hidden">
@@ -58,8 +59,9 @@ function Header({ main, navigation, isHomePage }) {
         <Link href="/" aria-label="Home page">
           <Logomark className="h-6 w-6 lg:hidden" />
           <span className="hidden lg:block">
-            <Logo className="block h-10 w-auto fill-slate-700 dark:hidden dark:fill-sky-100" />
-            <LogoDarkMode className="hidden h-10 w-auto fill-slate-700 dark:block dark:fill-sky-100" />
+            {/* max-w-none: keep the logo's proportions instead of narrowing it when the header is tight */}
+            <Logo className="block h-10 w-auto max-w-none fill-slate-700 dark:hidden dark:fill-sky-100" />
+            <LogoDarkMode className="hidden h-10 w-auto max-w-none fill-slate-700 dark:block dark:fill-sky-100" />
           </span>
         </Link>
       </div>
@@ -177,10 +179,9 @@ export function Layout({ children, title, tableOfContents }) {
 
       <div className="relative mx-auto flex justify-center sm:px-2 lg:px-8 xl:px-12">
         <div className="hidden lg:relative lg:block lg:flex-none">
-          <div className="absolute inset-y-0 right-0 w-[50vw] bg-slate-50 dark:hidden" />
-          <div className="absolute top-16 right-0 bottom-0 hidden h-12 w-px bg-linear-to-t from-slate-800 dark:block" />
-          <div className="absolute top-28 right-0 bottom-0 hidden w-px bg-slate-800 dark:block" />
-          <div className="sticky top-18 -ml-1 h-[calc(100vh-4.5rem)] scrollbar-thin [scrollbar-color:rgba(71,85,105,0.5)_rgba(30,41,59,0.5)] overflow-x-hidden overflow-y-auto pt-4 pb-16 pl-1 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-0 [&::-webkit-scrollbar-thumb]:bg-slate-600/50 [&::-webkit-scrollbar-track]:bg-slate-800/50">
+          <div className="absolute top-16 right-0 bottom-0 h-12 w-px bg-linear-to-t from-slate-200 dark:from-slate-800" />
+          <div className="absolute top-28 right-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800" />
+          <div className="side-scrollbar sticky top-18 -ml-1 h-[calc(100vh-4.5rem)] overflow-x-hidden overflow-y-auto pt-4 pb-16 pl-1">
             <Navigation navigation={navigation} main={main} className="w-64 pr-8" />
           </div>
         </div>
@@ -236,7 +237,7 @@ export function Layout({ children, title, tableOfContents }) {
             )}
           </dl>
         </div>
-        <div className="hidden scrollbar-thin [scrollbar-color:rgba(71,85,105,0.5)_rgba(30,41,59,0.5)] xl:sticky xl:top-18 xl:-mr-6 xl:block xl:h-[calc(100vh-4.5rem)] xl:flex-none xl:overflow-y-auto xl:py-16 xl:pr-6 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-0 [&::-webkit-scrollbar-thumb]:bg-slate-600/50 [&::-webkit-scrollbar-track]:bg-slate-800/50">
+        <div className="side-scrollbar hidden xl:sticky xl:top-18 xl:-mr-6 xl:block xl:h-[calc(100vh-4.5rem)] xl:flex-none xl:overflow-y-auto xl:py-16 xl:pr-6">
           <nav aria-labelledby="on-this-page-title" className="w-56">
             {tableOfContents.length > 0 && (
               <>
