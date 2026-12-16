@@ -23,39 +23,32 @@ After all the attributes are filled, user can see the final result while checkin
 You can find the list of attributes and their corresponding terms in the Test IO Bug Report above:
 {% table .custom %}
 
-- **Mappable Fields to Export**
-- **Corresponding Term in Bug Report**
+- **Attribute to export**
+- **Template**
+- **Corresponding term in Bug Report**
 
 ---
 
-- **Actual result** /
-  ```custom_field
-  %{actual_result}
-  ```
+- **Actual result**
+- `%{actual_result}`
 - Actual Result of the reproduction
 
 ---
 
-- **Attachments** /
-  ```custom_field
-  %{attachments}
-  ```
+- **Attachments**
+- `%{attachments}`
 - Screenshots/Screencasts attached to the bug report
 
 ---
 
-- **Bug ID** /
-  ```custom_field
-  %{test IO_idx}
-  ```
+- **Bug ID**
+- `%{testio_idx}`
 - Test IO bug ID
 
 ---
 
-- **Bug description** /
-  ```custom_field
-  %{bug_description}
-  ```
+- **Bug description**
+- `%{bug_description}`
 - - The location of the bug / The URL where the bug has been found
   - The reproduction steps
   - The expected result
@@ -64,162 +57,122 @@ You can find the list of attributes and their corresponding terms in the Test IO
 
 ---
 
-- **Bug type** /
-  ```custom_field
-  %{bug_type}
-  ```
+- **Bug type**
+- `%{bug_type}`
 - The type of the bug
 
 ---
 
-- **Date of submission** /
-  ```custom_field
-  %{submission_date}
-  ```
+- **Date of submission**
+- `%{submission_date}`
 - Bug submission date
 
 ---
 
-- **Devices and Browser** /
-  ```custom_field
-  %{environment}
-  ```
+- **Devices and Browser**
+- `%{environment}`
 - The Device and Browser the bug was found on
 
 ---
 
-- **Environment URL** /
-  ```custom_field
-  %{environment_url}
-  ```
+- **Environment URL**
+- `%{environment_url}`
 - Test environment URL
 
 ---
 
-- **Environment password** /
-  ```custom_field
-  %{environment_password}
-  ```
+- **Environment password**
+- `%{environment_password}`
 - Test environment password
 
 ---
 
-- **Environment title** /
-  ```custom_field
-  %{environment_title}
-  ```
+- **Environment title**
+- `%{environment_title}`
 - Test environment title
 
 ---
 
-- **Environment username** /
-  ```custom_field
-  %{environment_username}
-  ```
+- **Environment username**
+- `%{environment_username}`
 - Test environment username
 
 ---
 
-- **Expected result** /
-  ```custom_field
-  %{expected_result}
-  ```
+- **Expected result**
+- `%{expected_result}`
 - Expected Result of the reproduction
 
 ---
 
-- **Feature** /
-  ```custom_field
-  %{feature}
-  ```
+- **Feature**
+- `%{feature}`
 - Feature tested
 
 ---
 
-- **Further instructions** /
-  ```custom_field
-  %{environment_access}
-  ```
+- **Further instructions**
+- `%{environment_access}`
 - Further instructions for accessing the test environment
 
 ---
 
-- **Product title** /
-  ```custom_field
-  %{product_title}
-  ```
+- **Product title**
+- `%{product_title}`
 - The Product where the bug was found
 
 ---
 
-- **Section title** /
-  ```custom_field
-  %{section_title}
-  ```
+- **Section title**
+- `%{section_title}`
 - The Product Section where the bug was found
 
 ---
 
-- **Severity** /
-  ```custom_field
-  %{severity}
-  ```
+- **Severity**
+- `%{severity}`
 - Bug severity
 
 ---
 
-- **Steps** /
-  ```custom_field
-  %{steps}
-  ```
+- **Steps**
+- `%{steps}`
 - Reproduction steps
 
 ---
 
-- **Test IO Bug url** /
-  ```custom_field
-  %{bug_url}
-  ```
+- **Test IO Bug url**
+- `%{bug_url}`
 - The URL of the bug
 
 ---
 
-- **Test IO testcycle url** /
-  ```custom_field
-  %{test_cycle_url}
-  ```
+- **Test IO testcycle url**
+- `%{test_cycle_url}`
 - The URL of the Test Cycle
 
 ---
 
-- **Testcycle ID** /
-  ```custom_field
-  %{test_cycle_id}
-  ```
+- **Testcycle ID**
+- `%{test_cycle_id}`
 - The ID of the Test Cycle
 
 ---
 
-- **Tester** /
-  ```custom_field
-  %{author}
-  ```
+- **Tester**
+- `%{author}`
 - The name of the Tester
 
 ---
 
-- **Title of the bug** /
-  ```custom_field
-  %{title}
-  ```
+- **Title of the bug**
+- `%{title}`
 - The title of Test IO bug
 
 ---
 
-- **URL where the bug occurred** /
-  ```custom_field
-  %{url}
-  ```
+- **URL where the bug occurred**
+- `%{url}`
 - URL where the bug was found on
 
 {% /table %}

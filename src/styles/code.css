@@ -10,19 +10,11 @@
 }
 
 :not(pre) code {
-  @apply rounded-sm border border-gray-300 bg-gray-50 px-0.5 dark:border-gray-700 dark:bg-gray-800;
+  @apply rounded-sm border border-transparent bg-gray-200 px-0.5 dark:border-transparent dark:bg-slate-700/70;
 }
 
 .callout code {
   @apply border-none bg-transparent px-0;
-}
-
-pre[data-language="custom_field"] {
-  padding: 0;
-  margin: 0;
-  background-color: transparent !important;
-  color: currentColor;
-  box-shadow: none !important;
 }
 
 code.language-plaintext {
