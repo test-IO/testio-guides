@@ -275,7 +275,7 @@ All attributes must be provided inside the root object `exploratory_test`.
 - `requirements` (array, optional) - Device requirements (see [Building Requirements Array](#building-requirements-array) below)
 - `attachments` (array, optional) - Test attachments
 - `use_default_devices` (boolean, optional, default: **true**) - Whether to use default devices selection
-- `test_environment` (object, **required**) - Test environment related attributes
+- `test_environment` (object, required) - Test environment related attributes
 - `features` (array, optional) - Features to be tested
 - `test_template` (object, optional) - Test template related attributes
 
@@ -402,7 +402,7 @@ All attributes must be provided inside the root object `exploratory_test`. Only 
 
 Same attributes as [Create exploratory test](#create-exploratory-test), with the following differences:
 
-- `test_environment` (object, **optional**) - Test environment related attributes. If omitted, the existing test environment is kept
+- `test_environment` (object, optional) - Test environment related attributes. If omitted, the existing test environment is kept
 - `features` (array, optional) - Features to be tested. If omitted, existing features are kept
 - `test_template` is **not available** for updates
 

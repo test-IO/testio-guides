@@ -17,17 +17,17 @@ Create a new test case test.
 
 **Request Body:**
 
-- `test_case_test` (TestCaseTest Create, required) - Test case test object
+- `test_case_test` (object, required) - Test case test object
   - `test_title` (string, optional) - Title of the test
   - `goal` (string, optional) - Goal of the test
   - `out_of_scope` (string, optional) - What is out of scope of the test
   - `instructions` (string, optional) - Additional instructions for the crowd
   - `start_at` (string, optional) - Start date and time of test. Default: within the next full hour
   - `duration` (string, optional) - Duration of the test in hours
-  - `report_language` (ReportLanguage, optional) - Language for bug reports
+  - `report_language` (string, optional) - Language for bug reports. Values: `en`, `de`. Default: `en`
   - `requirements` (array, optional) - Device requirements. See [Building Requirements](/docs/api/requirements). If you leave it out, the default requirements of the product are used
-  - `test_cases` (array[TestCase Create], required) - Array of test cases
-  - `test_environment` (TestEnvironment Create, required) - Test environment
+  - `test_cases` (array[object], required) - Test cases to run, each given by its ID, for example `{ "id": 1 }`
+  - `test_environment` (object, required) - Test environment
 
 **Example Request:**
 

@@ -15,7 +15,7 @@ Search devices by name. This is the easiest way to find the ID of a specific mod
 
 **Query Parameters:**
 
-- `q` (string, **required**) - Search text. It is matched against device, vendor, category, and operating system names. Each word is matched separately, and a result only needs to match one of them, so `iphone 17` also returns other iPhones. Partial words match too: `gal` matches `Galaxy`
+- `q` (string, required) - Search text. It is matched against device, vendor, category, and operating system names. Each word is matched separately, and a result only needs to match one of them, so `iphone 17` also returns other iPhones. Partial words match too: `gal` matches `Galaxy`
 - `filter[category]` (string, optional) - Comma-separated category IDs. Returns only devices in any of these categories
 - `limit` (number, optional) - Maximum number of results. If you leave it out, all matches are returned
 

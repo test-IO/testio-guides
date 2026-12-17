@@ -32,7 +32,7 @@ Create a new access claims group with initial test accounts and an expiration, i
 - `intro` (string, optional) - Introductory text shown on the access claims page
 - `test_cycle_url` (string, optional) - URL of the related test cycle
 - `expiration_period` (number, required) - Days until the group expires. One of `1`, `2`, `7`, `14`, `30`, `90`, `180`, `365`
-- `access_entries` (array[Access Entry Create], required, min 1) - Test accounts to create in this group
+- `access_entries` (array[object], required, min 1) - Test accounts to create in this group
   - `credentials` (string, required) - Login credentials for this test account (format is up to you — e.g. `"username:password"` — testers see this text as-is)
 
 **Example Request:**
