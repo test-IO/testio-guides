@@ -57,10 +57,7 @@ function ExpandableItem({ item }) {
           className={clsx("inline-block h-4 w-4 shrink-0", open ? "rotate-90" : "rotate-0")}
         />
       </button>
-      <ul
-        role="list"
-        className={clsx("ml-3.5 space-y-2", open ? "mt-2" : "h-0 overflow-hidden")}
-      >
+      <ul role="list" className={clsx("ml-3.5 space-y-2", open ? "mt-2" : "h-0 overflow-hidden")}>
         {item.children.map((child, index) => (
           <MenuItem key={index} item={child} />
         ))}
