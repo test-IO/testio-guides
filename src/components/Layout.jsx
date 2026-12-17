@@ -12,7 +12,7 @@ import { findCurrentSection, scrollToAnchor } from "@/utils/navigation"
 import clsx from "clsx"
 import Link from "next/link"
 import { useRouter } from "next/router"
-import { useCallback, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 
 function GitHubIcon(props) {
   return (
@@ -109,30 +109,25 @@ function Header({ main, navigation, isHomePage }) {
 function useTableOfContents(tableOfContents) {
   let [currentSection, setCurrentSection] = useState(tableOfContents[0]?.id)
 
-  let getHeadings = useCallback((tableOfContents) => {
-    return tableOfContents
-      .flatMap((node) => [node.id, ...node.children.map((child) => child.id)])
-      .map((id) => {
-        let el = document.getElementById(id)
-        if (!el) return
-
-        let style = window.getComputedStyle(el)
-        let scrollMt = parseFloat(style.scrollMarginTop)
-
-        let top = window.scrollY + el.getBoundingClientRect().top - scrollMt
-        return { id, top }
-      })
-  }, [])
-
   useEffect(() => {
     if (tableOfContents.length === 0) return
-    let headings = getHeadings(tableOfContents)
+    let ids = tableOfContents.flatMap((node) => [
+      node.id,
+      ...node.children.map((child) => child.id),
+    ])
+
+    // A heading counts as reached once it is no lower than its scroll-margin from the top of
+    // the window, which is where clicking its link puts it (1px of slack for rounding).
+    // Measured on each scroll, not once, because fonts loading or resizing the window move
+    // the headings.
     function onScroll() {
-      let top = window.scrollY
-      let current = headings[0].id
-      for (let heading of headings) {
-        if (top >= heading.top) {
-          current = heading.id
+      let current = ids[0]
+      for (let id of ids) {
+        let el = document.getElementById(id)
+        if (!el) continue
+        let scrollMt = parseFloat(window.getComputedStyle(el).scrollMarginTop)
+        if (el.getBoundingClientRect().top - scrollMt <= 1) {
+          current = id
         } else {
           break
         }
@@ -144,7 +139,7 @@ function useTableOfContents(tableOfContents) {
     return () => {
       window.removeEventListener("scroll", onScroll)
     }
-  }, [getHeadings, tableOfContents])
+  }, [tableOfContents])
 
   return currentSection
 }
@@ -193,9 +188,10 @@ export function Layout({ children, title, tableOfContents }) {
                   <p className="font-display text-sm font-medium text-sky-500">{section.title}</p>
                 )}
                 {title && (
+                  // Same scroll margin as the headings in Prose.jsx, for the "Get Started" link
                   <h1
                     id={isHomePage ? "getting-started" : undefined}
-                    className="font-display text-3xl tracking-tight text-slate-900 dark:text-white"
+                    className="font-display scroll-mt-28 text-3xl tracking-tight text-slate-900 lg:scroll-mt-34 dark:text-white"
                   >
                     {title}
                   </h1>

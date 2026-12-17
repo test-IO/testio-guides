@@ -66,11 +66,6 @@
   }
 }
 
-/* Scroll padding for anchor links to account for sticky header */
-html {
-  scroll-padding-top: 5rem; /* 4.5rem header + some padding */
-}
-
 /* Thin scrollbar for the navigation sidebar and the "On this page" column.
    Light: slate-400 thumb on slate-200 track; dark: slate-600 thumb on slate-800 track (all 50%). */
 @utility side-scrollbar {
