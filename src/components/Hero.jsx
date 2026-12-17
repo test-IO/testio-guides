@@ -40,8 +40,6 @@ export function Hero() {
   }
 
   return (
-    // Runs up under the transparent header and 8rem down under the page content, where the
-    // background pattern fades out. Same background as the page, so there is no visible edge.
     <div className="-mt-18 -mb-32 overflow-hidden bg-white pt-18 pb-32 lg:-mt-19 lg:pt-19 dark:bg-slate-900">
       <div className="py-16 sm:px-2 lg:relative lg:px-0 lg:py-20">
         <div className="lg:max-w-8xl mx-auto grid max-w-2xl grid-cols-1 items-start gap-x-8 gap-y-16 px-4 lg:grid-cols-2 lg:px-8 xl:gap-x-16 xl:px-12">
@@ -125,7 +123,6 @@ export function Hero() {
 
 function CodeSample() {
   const [selectedLanguage, setSelectedLanguage] = useState("javascript")
-  // Same colours as the code blocks on doc pages: night-owl in light mode, synthwave84 in dark mode
   const codeStyle = useSyntaxHighlighterStyle()
 
   const codeSnippets = {
@@ -248,14 +245,14 @@ func main() {
             "features":      []map[string]int{{"id": 456}},
         },
     }
-    
+
     jsonData, _ := json.Marshal(data)
     req, _ := http.NewRequest("POST",
         "https://api.test.io/customer/v2/products/1/exploratory_tests",
         bytes.NewBuffer(jsonData))
     req.Header.Set("Authorization", "Token YOUR_API_TOKEN")
     req.Header.Set("Content-Type", "application/json")
-    
+
     client := &http.Client{}
     resp, _ := client.Do(req)
     defer resp.Body.Close()
@@ -276,8 +273,7 @@ func main() {
   return (
     <div className="relative mt-8 w-full lg:mt-12">
       <div className="w-full">
-        {/* Window frame with traffic lights. In light mode it looks like the code blocks on doc
-            pages (night-owl background #011627, shadow-lg); in dark mode it has a glowing frame. */}
+        {/* Window frame with traffic lights */}
         <div className="relative min-h-[280px] w-full rounded-xl border border-transparent bg-[#011627] shadow-lg backdrop-blur-xs dark:rounded-lg dark:border-sky-500/30 dark:bg-linear-to-r dark:from-slate-950 dark:to-slate-900 dark:shadow-[0_0_25px_rgba(56,189,248,0.2),0_0_50px_rgba(56,189,248,0.1)]">
           {/* Top highlight */}
           <div className="absolute inset-x-0 top-0 hidden h-px rounded-t-lg bg-linear-to-r from-transparent via-sky-400/60 to-transparent dark:block" />
@@ -322,8 +318,6 @@ func main() {
             {/* Bottom highlight */}
             <div className="absolute inset-x-0 bottom-0 z-10 hidden h-px rounded-b-lg bg-linear-to-r from-transparent via-sky-400/60 to-transparent dark:block" />
 
-            {/* Undo the inline-code style from code.css (`:not(pre) code`): this code is not in a
-                <pre> or in .prose, so nothing else resets it */}
             <div className="min-h-[200px] w-full max-w-full overflow-x-auto [&_code]:rounded-none [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:whitespace-pre! [&_pre]:overflow-x-auto! [&_pre]:whitespace-pre! [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-600/50 [&::-webkit-scrollbar-track]:bg-slate-800/50">
               {Object.keys(codeStyle).length > 0 && (
                 <ReactSyntaxHighlighter

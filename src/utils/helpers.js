@@ -1,5 +1,3 @@
-// Flattens sidebar items into the list of pages, in sidebar order. Items without an `href`
-// are toggles, not pages, so only the pages nested under them are included.
 export function getAllLinks(array) {
   const output = []
   array.forEach((item) => {

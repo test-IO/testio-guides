@@ -44,8 +44,6 @@ const tags = {
       href: { type: String },
     },
   },
-  // Must render the same component as the `link` node in nodes.js: @markdoc/next.js
-  // registers both under the component name "Link", so only one of them can take effect.
   link: {
     ...link,
     render: DocLink,

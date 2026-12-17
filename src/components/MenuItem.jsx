@@ -5,7 +5,6 @@ import Link from "next/link"
 import { useRouter } from "next/router"
 import { useState } from "react"
 
-// A sidebar entry: an expandable item if it has `children`, otherwise a link to a page.
 export default function MenuItem({ item }) {
   return item.children ? <ExpandableItem item={item} /> : <PageLink item={item} />
 }
@@ -32,15 +31,11 @@ function PageLink({ item }) {
   )
 }
 
-// Clicking it only expands or collapses it. It starts expanded when it contains the current
-// page or has `defaultExpanded`, and expands again when you navigate to a page inside it.
 function ExpandableItem({ item }) {
   const router = useRouter()
   const containsCurrentPage = () => isLinkInChildren(item.children, router.pathname)
 
   const [open, setOpen] = useState(() => Boolean(item.defaultExpanded) || containsCurrentPage())
-  // Re-open on navigation to a page inside this item, without an effect
-  // (see https://react.dev/learn/you-might-not-need-an-effect).
   const [prevPathname, setPrevPathname] = useState(router.pathname)
   if (router.pathname !== prevPathname) {
     setPrevPathname(router.pathname)
@@ -55,7 +50,6 @@ function ExpandableItem({ item }) {
         type="button"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        // Darker than page links, so the tree's structure stands out.
         className="flex w-full cursor-pointer items-center justify-between pl-3.5 text-left font-medium text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
       >
         {item.title}
@@ -65,8 +59,6 @@ function ExpandableItem({ item }) {
       </button>
       <ul
         role="list"
-        // When open, the gap above the first child matches the gap between items (space-y-2).
-        // When collapsed, there's no margin, so the next item isn't pushed further down.
         className={clsx("ml-3.5 space-y-2", open ? "mt-2" : "h-0 overflow-hidden")}
       >
         {item.children.map((child, index) => (

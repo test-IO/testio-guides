@@ -66,8 +66,6 @@
   }
 }
 
-/* Thin scrollbar for the navigation sidebar and the "On this page" column.
-   Light: slate-400 thumb on slate-200 track; dark: slate-600 thumb on slate-800 track (all 50%). */
 @utility side-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: rgb(148 163 184 / 0.5) rgb(226 232 240 / 0.5);
@@ -131,7 +129,6 @@ td {
   padding-left: 12px !important;
   padding-right: 12px !important;
   border-width: 0 1px 1px 0;
-  /* In dark mode, the same color as the text (dark:text-slate-400 in Prose.jsx). */
   @apply dark:border-slate-400;
 }
 
@@ -176,7 +173,6 @@ tbody tr:last-child td:last-child {
   vertical-align: top;
 }
 
-/* The image's own size (set by Screenshot.jsx) rather than auto, so the space is kept while it loads */
 .narrow img {
   width: var(--screenshot-width, auto) !important;
 }

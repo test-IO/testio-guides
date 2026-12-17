@@ -1,10 +1,6 @@
 // Sorts links alphabetically, so new pages can be added in any order.
 const sortByTitle = (links) => [...links].sort((a, b) => a.title.localeCompare(b.title))
 
-// An item is either a page, with an `href`, or an expandable item, with `children` and no
-// `href`. Clicking an expandable item only expands or collapses it; to give it a page of its
-// own, add that page as its first child. It starts collapsed unless it contains the current
-// page, or has `defaultExpanded: true`.
 const navigation = [
   {
     title: "API Reference",

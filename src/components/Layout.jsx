@@ -46,7 +46,6 @@ function Header({ main, navigation, isHomePage }) {
     <header
       className={clsx(
         "sticky top-0 z-50 flex flex-wrap items-center justify-between px-4 py-5 transition duration-500 sm:px-6 lg:px-8",
-        // Transparent at the top of the page; translucent and blurred once scrolled
         isScrolled
           ? "bg-white/95 backdrop-blur-sm dark:bg-slate-900/95 [@supports(backdrop-filter:blur(0))]:bg-white/75 dark:[@supports(backdrop-filter:blur(0))]:bg-slate-900/75"
           : "bg-transparent"
@@ -59,7 +58,6 @@ function Header({ main, navigation, isHomePage }) {
         <Link href="/" aria-label="Home page">
           <Logomark className="h-6 w-6 lg:hidden" />
           <span className="hidden lg:block">
-            {/* max-w-none: keep the logo's proportions instead of narrowing it when the header is tight */}
             <Logo className="block h-10 w-auto max-w-none fill-slate-700 dark:hidden dark:fill-sky-100" />
             <LogoDarkMode className="hidden h-10 w-auto max-w-none fill-slate-700 dark:block dark:fill-sky-100" />
           </span>
@@ -188,7 +186,6 @@ export function Layout({ children, title, tableOfContents }) {
                   <p className="font-display text-sm font-medium text-sky-500">{section.title}</p>
                 )}
                 {title && (
-                  // Same scroll margin as the headings in Prose.jsx, for the "Get Started" link
                   <h1
                     id={isHomePage ? "getting-started" : undefined}
                     className="font-display scroll-mt-28 text-3xl tracking-tight text-slate-900 lg:scroll-mt-34 dark:text-white"
@@ -198,8 +195,6 @@ export function Layout({ children, title, tableOfContents }) {
                 )}
               </header>
             )}
-            {/* Below xl the "On this page" column is hidden, so list the page's sections here
-                instead. Top-level sections only, to keep it short; pages with one section skip it. */}
             {tableOfContents.length > 1 && (
               <nav
                 aria-labelledby="on-this-page-top-title"
