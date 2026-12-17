@@ -181,8 +181,9 @@ tbody tr:last-child td:last-child {
   vertical-align: top;
 }
 
+/* The image's own size (set by Screenshot.jsx) rather than auto, so the space is kept while it loads */
 .narrow img {
-  width: auto !important;
+  width: var(--screenshot-width, auto) !important;
 }
 
 .center img {

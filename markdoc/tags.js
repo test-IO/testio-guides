@@ -5,6 +5,7 @@ import { GridList } from "@/components/GridList"
 import { QuickLink, QuickLinks } from "@/components/QuickLinks"
 import { Screenshot } from "@/components/Screenshot"
 import { YouTube } from "@/components/YouTube"
+import { Tag } from "@markdoc/markdoc"
 import { comment, head, link, script } from "@markdoc/next.js/tags"
 
 const tags = {
@@ -78,6 +79,16 @@ const tags = {
         type: String,
         required: false,
       },
+    },
+    // Adds the image's width and height, read from its file, so the browser keeps room for the
+    // screenshot before it loads. Without them the page grows as images arrive, and a link to a
+    // heading further down lands too high. Transforms run while the page is built, never in the
+    // browser; the typeof check also keeps the file-reading code out of the browser bundle.
+    transform(node, config) {
+      let attributes = node.transformAttributes(config)
+      let size =
+        typeof window === "undefined" ? require("./image-size").readImageSize(attributes.src) : null
+      return new Tag(this.render, { ...attributes, ...size })
     },
   },
   code: {

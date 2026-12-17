@@ -23,7 +23,7 @@ Bug Report Confirmation is an individual bug action, that helps you to triage yo
 
 Once the bug report confirmation request is submitted successfully, a new **"Bug Report Confirmation" section** is added to the selected bug details. Each request item includes the following details: **Device, Browser, OS**, and **Report Submission Date**.
 
-{% screenshot src="/assets/jira_cloud/bug_triage/brc_section.png" caption="A new section "Bug Report Confirmation" is added to the selected bug details" /%}
+{% screenshot src="/assets/jira_cloud/bug_triage/brc_section.png" caption="A new section 'Bug Report Confirmation' is added to the selected bug details" /%}
 
 The BRC can have the following **statuses** based on the request's progress:
 
