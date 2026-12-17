@@ -41,6 +41,7 @@ For detailed authentication information, see the [Authentication](/docs/api/auth
 | [Exploratory Tests](/docs/api/exploratory-tests)                         | Tests in which testers explore your product and report bugs. Create, launch, and rerun them |
 | [Features](/docs/api/features)                                           | Areas of your product to test, with instructions on how to find them                        |
 | [Products](/docs/api/products)                                           | The websites and apps you test                                                              |
+| [Sections](/docs/api/sections)                                           | Parts of a product that you test separately, each with its own features, tests, and bugs    |
 | [Test Case Tests](/docs/api/test-case-tests)                             | Tests in which testers run your test cases                                                  |
 | [Test Cases](/docs/api/test-cases)                                       | Step-by-step checks for testers to follow. Create them in bulk                              |
 | [Test Environments](/docs/api/test-environments)                         | Where testers access your product: a URL or an app, plus any login details                  |

@@ -21,6 +21,7 @@ const navigation = [
             defaultExpanded: true,
             children: sortByTitle([
               { title: "Products", href: "/docs/api/products" },
+              { title: "Sections", href: "/docs/api/sections" },
               { title: "Features", href: "/docs/api/features" },
               { title: "User Stories", href: "/docs/api/user-stories" },
               {
