@@ -61,7 +61,7 @@ From the Jira Cloud side, there are two possible ways to request a Bug Fix Confi
 
       {% screenshot src="/assets/jira_cloud/bug_fix_confirm/10.png" caption="Custom Description in BFC" /%}
 
-      For more details about using the Custom field, refer to the guide [here](/docs/jira_cloud/custom_field_in_config).
+      For more details about using the Custom field, refer to the guide [here](/docs/jira_cloud/custom_field).
 
 7.  **Add Instructions**: If any of the reproduction steps vary from the original report, add them here (not required steps, different input data, etc.)
 

@@ -52,11 +52,11 @@ To preview an individual Test IO bug and view its details, follow these steps:
 {% quick-links %}
 
 {% quick-link title="Accept Test IO Bug" icon="shield_check"
-href="/docs/jira_cloud/accepting_bug"
+href="/docs/jira_cloud/accept_bug"
 description="Export Test IO Bug to your Jira Cloud" /%}
 
 {% quick-link title="Reject Test IO Bug" icon="shield_check"
-href="/docs/jira_cloud/rejection_of_bug"
+href="/docs/jira_cloud/reject_bug"
 description="Reject invalid Test IO Bug reports from your Jira Cloud" /%}
 
 {% quick-link title="All Bugs page" icon="shield_check"

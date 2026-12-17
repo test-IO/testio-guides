@@ -202,6 +202,33 @@ export function Layout({ children, title, tableOfContents }) {
                 )}
               </header>
             )}
+            {/* Below xl the "On this page" column is hidden, so list the page's sections here
+                instead. Top-level sections only, to keep it short; pages with one section skip it. */}
+            {tableOfContents.length > 1 && (
+              <nav
+                aria-labelledby="on-this-page-top-title"
+                className="mb-9 rounded-xl border border-slate-200 px-5 py-4 xl:hidden dark:border-slate-800"
+              >
+                <p
+                  id="on-this-page-top-title"
+                  className="font-display text-sm font-medium text-slate-900 dark:text-white"
+                >
+                  On this page
+                </p>
+                <ol role="list" className="mt-3 space-y-2 text-sm">
+                  {tableOfContents.map((section) => (
+                    <li key={section.id}>
+                      <Link
+                        href={`#${section.id}`}
+                        className="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300"
+                      >
+                        {section.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
             <Prose>{children}</Prose>
           </article>
           <dl className="mt-12 flex border-t border-slate-200 pt-6 dark:border-slate-800">
