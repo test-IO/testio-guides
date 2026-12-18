@@ -275,7 +275,7 @@ All attributes must be provided inside the root object `exploratory_test`.
 - `requirements` (array, optional) - Device requirements (see [Building Requirements Array](#building-requirements-array) below)
 - `attachments` (array, optional) - Test attachments
 - `use_default_devices` (boolean, optional, default: **true**) - Whether to use default devices selection
-- `test_environment` (object, **required**) - Test environment related attributes
+- `test_environment` (object, required) - Test environment related attributes
 - `features` (array, optional) - Features to be tested
 - `test_template` (object, optional) - Test template related attributes
 
@@ -402,7 +402,7 @@ All attributes must be provided inside the root object `exploratory_test`. Only 
 
 Same attributes as [Create exploratory test](#create-exploratory-test), with the following differences:
 
-- `test_environment` (object, **optional**) - Test environment related attributes. If omitted, the existing test environment is kept
+- `test_environment` (object, optional) - Test environment related attributes. If omitted, the existing test environment is kept
 - `features` (array, optional) - Features to be tested. If omitted, existing features are kept
 - `test_template` is **not available** for updates
 
@@ -600,12 +600,12 @@ The `requirements` array allows you to specify device targeting for your test. E
 - `browsers` - Browser applications
 - `input_devices` - Input methods (e.g., keyboard, touch)
 
-**Important**: All IDs in the requirements array (category, vendor, devices, operating_system, browsers, etc.) must be retrieved from the [Public Device API](https://testiodevicesapi.docs.apiary.io/). Use the Public Device API to:
+**Important**: All IDs in the requirements array (category, vendor, devices, operating_system, browsers, etc.) must be retrieved from the [Devices API](/docs/devices-api/overview). Use the Devices API to:
 
-1. List available device categories, vendors, and models
+1. List device categories, vendors, and models
 2. Get operating system and browser options
 3. Retrieve the correct IDs for each requirement field
 
-Example: To find available iOS devices, query the Public Device API for devices with `operating_system: "iOS"`, then use the returned IDs in your requirements array.
+Example: To find iOS devices, look up the ID of iOS with [List operating systems](/docs/devices-api/operating-systems#list-operating-systems), then pass it to [List devices](/docs/devices-api/devices#list-devices) as `filter[operating_system]` and use the returned IDs in your requirements array. See [Example: build a requirement](/docs/devices-api/overview#example-build-a-requirement) for a full walkthrough.
 
-For a simpler approach using device type, OS, and browser names, see the [Requirements](/docs/api/requirements) page which explains the alternative format used in test case tests.
+See [Building Requirements](/docs/api/requirements) for more examples.

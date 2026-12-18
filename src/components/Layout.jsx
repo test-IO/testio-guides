@@ -12,7 +12,7 @@ import { findCurrentSection, scrollToAnchor } from "@/utils/navigation"
 import clsx from "clsx"
 import Link from "next/link"
 import { useRouter } from "next/router"
-import { useCallback, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 
 function GitHubIcon(props) {
   return (
@@ -45,10 +45,10 @@ function Header({ main, navigation, isHomePage }) {
   return (
     <header
       className={clsx(
-        "sticky top-0 z-50 flex flex-wrap items-center justify-between bg-white px-4 py-5 shadow-md shadow-slate-900/5 transition duration-500 sm:px-6 lg:px-8 dark:shadow-none",
+        "sticky top-0 z-50 flex flex-wrap items-center justify-between px-4 py-5 transition duration-500 sm:px-6 lg:px-8",
         isScrolled
-          ? "dark:bg-slate-900/95 dark:backdrop-blur-sm dark:[@supports(backdrop-filter:blur(0))]:bg-slate-900/75"
-          : "dark:bg-transparent"
+          ? "bg-white/95 backdrop-blur-sm dark:bg-slate-900/95 [@supports(backdrop-filter:blur(0))]:bg-white/75 dark:[@supports(backdrop-filter:blur(0))]:bg-slate-900/75"
+          : "bg-transparent"
       )}
     >
       <div className="mr-6 flex lg:hidden">
@@ -58,8 +58,8 @@ function Header({ main, navigation, isHomePage }) {
         <Link href="/" aria-label="Home page">
           <Logomark className="h-6 w-6 lg:hidden" />
           <span className="hidden lg:block">
-            <Logo className="block h-10 w-auto fill-slate-700 dark:hidden dark:fill-sky-100" />
-            <LogoDarkMode className="hidden h-10 w-auto fill-slate-700 dark:block dark:fill-sky-100" />
+            <Logo className="block h-10 w-auto max-w-none fill-slate-700 dark:hidden dark:fill-sky-100" />
+            <LogoDarkMode className="hidden h-10 w-auto max-w-none fill-slate-700 dark:block dark:fill-sky-100" />
           </span>
         </Link>
       </div>
@@ -107,30 +107,25 @@ function Header({ main, navigation, isHomePage }) {
 function useTableOfContents(tableOfContents) {
   let [currentSection, setCurrentSection] = useState(tableOfContents[0]?.id)
 
-  let getHeadings = useCallback((tableOfContents) => {
-    return tableOfContents
-      .flatMap((node) => [node.id, ...node.children.map((child) => child.id)])
-      .map((id) => {
-        let el = document.getElementById(id)
-        if (!el) return
-
-        let style = window.getComputedStyle(el)
-        let scrollMt = parseFloat(style.scrollMarginTop)
-
-        let top = window.scrollY + el.getBoundingClientRect().top - scrollMt
-        return { id, top }
-      })
-  }, [])
-
   useEffect(() => {
     if (tableOfContents.length === 0) return
-    let headings = getHeadings(tableOfContents)
+    let ids = tableOfContents.flatMap((node) => [
+      node.id,
+      ...node.children.map((child) => child.id),
+    ])
+
+    // A heading counts as reached once it is no lower than its scroll-margin from the top of
+    // the window, which is where clicking its link puts it (1px of slack for rounding).
+    // Measured on each scroll, not once, because fonts loading or resizing the window move
+    // the headings.
     function onScroll() {
-      let top = window.scrollY
-      let current = headings[0].id
-      for (let heading of headings) {
-        if (top >= heading.top) {
-          current = heading.id
+      let current = ids[0]
+      for (let id of ids) {
+        let el = document.getElementById(id)
+        if (!el) continue
+        let scrollMt = parseFloat(window.getComputedStyle(el).scrollMarginTop)
+        if (el.getBoundingClientRect().top - scrollMt <= 1) {
+          current = id
         } else {
           break
         }
@@ -142,7 +137,7 @@ function useTableOfContents(tableOfContents) {
     return () => {
       window.removeEventListener("scroll", onScroll)
     }
-  }, [getHeadings, tableOfContents])
+  }, [tableOfContents])
 
   return currentSection
 }
@@ -177,10 +172,9 @@ export function Layout({ children, title, tableOfContents }) {
 
       <div className="relative mx-auto flex justify-center sm:px-2 lg:px-8 xl:px-12">
         <div className="hidden lg:relative lg:block lg:flex-none">
-          <div className="absolute inset-y-0 right-0 w-[50vw] bg-slate-50 dark:hidden" />
-          <div className="absolute top-16 right-0 bottom-0 hidden h-12 w-px bg-linear-to-t from-slate-800 dark:block" />
-          <div className="absolute top-28 right-0 bottom-0 hidden w-px bg-slate-800 dark:block" />
-          <div className="sticky top-18 -ml-0.5 h-[calc(100vh-4.5rem)] scrollbar-thin [scrollbar-color:rgba(71,85,105,0.5)_rgba(30,41,59,0.5)] overflow-x-hidden overflow-y-auto pt-4 pb-16 pl-0.5 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-0 [&::-webkit-scrollbar-thumb]:bg-slate-600/50 [&::-webkit-scrollbar-track]:bg-slate-800/50">
+          <div className="absolute top-16 right-0 bottom-0 h-12 w-px bg-linear-to-t from-slate-200 dark:from-slate-800" />
+          <div className="absolute top-28 right-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800" />
+          <div className="side-scrollbar sticky top-18 -ml-1 h-[calc(100vh-4.5rem)] overflow-x-hidden overflow-y-auto pt-4 pb-16 pl-1">
             <Navigation navigation={navigation} main={main} className="w-64 pr-8" />
           </div>
         </div>
@@ -194,12 +188,37 @@ export function Layout({ children, title, tableOfContents }) {
                 {title && (
                   <h1
                     id={isHomePage ? "getting-started" : undefined}
-                    className="font-display text-3xl tracking-tight text-slate-900 dark:text-white"
+                    className="font-display scroll-mt-28 text-3xl tracking-tight text-slate-900 lg:scroll-mt-34 dark:text-white"
                   >
                     {title}
                   </h1>
                 )}
               </header>
+            )}
+            {tableOfContents.length > 1 && (
+              <nav
+                aria-labelledby="on-this-page-top-title"
+                className="mb-9 rounded-xl border border-slate-200 px-5 py-4 xl:hidden dark:border-slate-800"
+              >
+                <p
+                  id="on-this-page-top-title"
+                  className="font-display text-sm font-medium text-slate-900 dark:text-white"
+                >
+                  On this page
+                </p>
+                <ol role="list" className="mt-3 space-y-2 text-sm">
+                  {tableOfContents.map((section) => (
+                    <li key={section.id}>
+                      <Link
+                        href={`#${section.id}`}
+                        className="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300"
+                      >
+                        {section.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
             )}
             <Prose>{children}</Prose>
           </article>
@@ -236,7 +255,7 @@ export function Layout({ children, title, tableOfContents }) {
             )}
           </dl>
         </div>
-        <div className="hidden scrollbar-thin [scrollbar-color:rgba(71,85,105,0.5)_rgba(30,41,59,0.5)] xl:sticky xl:top-18 xl:-mr-6 xl:block xl:h-[calc(100vh-4.5rem)] xl:flex-none xl:overflow-y-auto xl:py-16 xl:pr-6 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-0 [&::-webkit-scrollbar-thumb]:bg-slate-600/50 [&::-webkit-scrollbar-track]:bg-slate-800/50">
+        <div className="side-scrollbar hidden xl:sticky xl:top-18 xl:-mr-6 xl:block xl:h-[calc(100vh-4.5rem)] xl:flex-none xl:overflow-y-auto xl:py-16 xl:pr-6">
           <nav aria-labelledby="on-this-page-title" className="w-56">
             {tableOfContents.length > 0 && (
               <>

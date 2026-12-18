@@ -101,19 +101,13 @@ Create multiple test cases at once.
 
 **Request Body:**
 
-- `test_cases` (array[TestCase], required) - Array of test case objects
-
-**TestCase Object:**
-
-- `title` (string, required) - Title of the test case
-- `feature_id` (number, required) - ID of the Feature the test case belongs to
-- `test_case_steps` (array[Step], required) - Array of step objects
-- `target_idx` (string, optional) - Reference of the test case in other system
-
-**Step Object:**
-
-- `description` (string, required) - Description of the step
-- `target_idx` (string, optional) - Reference of the test case step in other system
+- `test_cases` (array[object], required) - Test cases to create
+  - `title` (string, required) - Title of the test case
+  - `feature_id` (number, required) - ID of the Feature the test case belongs to
+  - `test_case_steps` (array[object], required) - Steps of the test case
+    - `description` (string, required) - Description of the step
+    - `target_idx` (string, optional) - Reference of the test case step in other system
+  - `target_idx` (string, optional) - Reference of the test case in other system
 
 **Example Request:**
 
@@ -171,14 +165,11 @@ All attributes must be provided inside the root object `test_case`. All fields a
 
 - `title` (string, optional) - Title of the test case
 - `requirements` (string, optional) - Requirements of the test case
-- `test_case_steps` (array[Step], optional) - Array of step objects to create, update, or remove
-
-**Step Object:**
-
-- `id` (number, optional) - ID of an existing step to update or remove. Omit to add a new step.
-- `description` (string, optional) - Description of the step
-- `target_idx` (string, optional) - Reference of the step in another system. Only used when adding a new step (no `id`); ignored when editing an existing step.
-- `_destroy` (boolean, optional) - Set to `true` to remove the step identified by `id`
+- `test_case_steps` (array[object], optional) - Steps to add, update, or remove
+  - `id` (number, optional) - ID of an existing step to update or remove. Omit to add a new step.
+  - `description` (string, optional) - Description of the step
+  - `target_idx` (string, optional) - Reference of the step in another system. Only used when adding a new step (no `id`); ignored when editing an existing step.
+  - `_destroy` (boolean, optional) - Set to `true` to remove the step identified by `id`
 
 **Example Request:**
 

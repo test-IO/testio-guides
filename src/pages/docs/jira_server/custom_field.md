@@ -24,39 +24,32 @@ After all the attributes are filled, user can see the final result while checkin
 You can find the list of attributes and their corresponding terms in the Test IO Bug Report above:
 {% table .custom %}
 
-- **Mappable Fields to Export**
-- **Corresponding Term in Bug Report**
+- **Attribute to export**
+- **Template**
+- **Corresponding term in Bug Report**
 
 ---
 
-- **Actual results** /
-  ```custom_field
-  %{Actual results}
-  ```
+- **Actual results**
+- `%{Actual results}`
 - Actual Result of the reproduction
 
 ---
 
-- **Attachments** /
-  ```custom_field
-  %{Attachments}
-  ```
+- **Attachments**
+- `%{Attachments}`
 - Screenshots/Screencasts attached to the bug report
 
 ---
 
-- **Tester** /
-  ```custom_field
-  %{Tester}
-  ```
+- **Tester**
+- `%{Tester}`
 - The name of the Tester
 
 ---
 
-- **Bug description** /
-  ```custom_field
-  %{Bug_description}
-  ```
+- **Bug description**
+- `%{Bug_description}`
 - - The location of the bug / The URL where the bug has been found
   - The reproduction steps
   - The expected result
@@ -65,154 +58,116 @@ You can find the list of attributes and their corresponding terms in the Test IO
 
 ---
 
-- **test IO Bug url** /
-  ```custom_field
-  %{test IO Bug url}
-  ```
+- **test IO Bug url**
+- `%{test IO Bug url}`
 - The URL of the bug
 
 ---
 
-- **Devices and Browser** /
-  ```custom_field
-  %{Devices & Browser}
-  ```
+- **Devices and Browser**
+- `%{Devices & Browser}`
 - The Device and Browser the bug was found on
 
 ---
 
-- **Expected results** /
-  ```custom_field
-  %{Expected results}
-  ```
+- **Expected results**
+- `%{Expected results}`
 - Expected Result of the reproduction
 
 ---
 
-- **Feature** /
-  ```custom_field
-  %{Feature}
-  ```
+- **Feature**
+- `%{Feature}`
 - Feature tested
 
 ---
 
-- **Severity** /
-  ```custom_field
-  %{Severity}
-  ```
+- **Severity**
+- `%{Severity}`
 - Bug severity
 
 ---
 
-- **Steps** /
-  ```custom_field
-  %{Steps}
-  ```
+- **Steps**
+- `%{Steps}`
 - Reproduction steps
 
 ---
 
-- **Date of submission** /
-  ```custom_field
-  %{Date of submission}
-  ```
+- **Date of submission**
+- `%{Date of submission}`
 - Bug submission date
 
 ---
 
-- **Testcycle ID** /
-  ```custom_field
-  %{Testcycle ID}
-  ```
+- **Testcycle ID**
+- `%{Testcycle ID}`
 - The ID of the Test Cycle
 
 ---
 
-- **test IO testcycle url** /
-  ```custom_field
-  %{test IO testcycle url}
-  ```
+- **test IO testcycle url**
+- `%{test IO testcycle url}`
 - The URL of the Test Cycle
 
 ---
 
-- **Bug ID** /
-  ```custom_field
-  %{Bug ID}
-  ```
+- **Bug ID**
+- `%{Bug ID}`
 - Test IO bug ID
 
 ---
 
-- **Title of the bug** /
-  ```custom_field
-  %{Title of the bug}
-  ```
+- **Title of the bug**
+- `%{Title of the bug}`
 - The title of Test IO bug
 
 ---
 
-- **Environment** /
-  ```custom_field
-  %{Environment}
-  ```
+- **Environment**
+- `%{Environment}`
 - Full information about environmental details including Title, URL, Username, Password, and Instructions
 
 ---
 
-- **Environment title** /
-  ```custom_field
-  %{Environment_title}
-  ```
+- **Environment title**
+- `%{Environment_title}`
 - Test environment title
 
 ---
 
-- **Environment URL** /
-  ```custom_field
-  %{Environment_url}
-  ```
+- **Environment URL**
+- `%{Environment_url}`
 - Test environment URL
 
 ---
 
-- **Environment Instructions** /
-  ```custom_field
-  %{Environment instructions}
-  ```
+- **Environment Instructions**
+- `%{Environment instructions}`
 - Further instructions for accessing the test environment
 
 ---
 
-- **Environment username** /
-  ```custom_field
-  %{Environment_username}
-  ```
+- **Environment username**
+- `%{Environment_username}`
 - Test environment username
 
 ---
 
-- **Environment password** /
-  ```custom_field
-  %{Environment_password}
-  ```
+- **Environment password**
+- `%{Environment_password}`
 - Test environment password
 
 ---
 
-- **Product title** /
-  ```custom_field
-  %{Product title}
-  ```
+- **Product title**
+- `%{Product title}`
 - The Product where the bug was found
 
 ---
 
-- **Section title** /
-  ```custom_field
-  %{Section title}
-  ```
+- **Section title**
+- `%{Section title}`
 - The Product Section where the bug was found
 
 {% /table %}

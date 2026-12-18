@@ -66,9 +66,32 @@
   }
 }
 
-/* Scroll padding for anchor links to account for sticky header */
-html {
-  scroll-padding-top: 5rem; /* 4.5rem header + some padding */
+@utility side-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.5) rgb(226 232 240 / 0.5);
+
+  &::-webkit-scrollbar {
+    width: 0.5rem;
+  }
+  &::-webkit-scrollbar-thumb {
+    border: 0;
+    border-radius: 9999px;
+    background-color: rgb(148 163 184 / 0.5);
+  }
+  &::-webkit-scrollbar-track {
+    background-color: rgb(226 232 240 / 0.5);
+  }
+
+  @variant dark {
+    scrollbar-color: rgb(71 85 105 / 0.5) rgb(30 41 59 / 0.5);
+
+    &::-webkit-scrollbar-thumb {
+      background-color: rgb(71 85 105 / 0.5);
+    }
+    &::-webkit-scrollbar-track {
+      background-color: rgb(30 41 59 / 0.5);
+    }
+  }
 }
 
 /* Screen reader only / visually hidden - keeps element in flow for anchor links */
@@ -92,11 +115,49 @@ ul[type="dash"] {
   list-style-type: "-";
 }
 
+/* Table cells have borders, and the bordered area has rounded corners like inline code.
+   Rounded corners don't work when cells share borders (border-collapse: collapse), so each
+   cell draws its right and bottom border, and the first column and first bordered row also
+   draw the left and top one. The header row is bordered only in .custom tables. */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
 .custom th,
 td {
   padding-left: 12px !important;
   padding-right: 12px !important;
-  border-width: 1px;
+  border-width: 0 1px 1px 0;
+  @apply dark:border-slate-400;
+}
+
+.custom th:first-child,
+td:first-child {
+  border-left-width: 1px;
+}
+
+.custom th,
+table:not(.custom) tbody tr:first-child td {
+  border-top-width: 1px;
+}
+
+.custom thead tr:first-child th:first-child,
+table:not(.custom) tbody tr:first-child td:first-child {
+  @apply rounded-tl-lg;
+}
+
+.custom thead tr:first-child th:last-child,
+table:not(.custom) tbody tr:first-child td:last-child {
+  @apply rounded-tr-lg;
+}
+
+tbody tr:last-child td:first-child {
+  @apply rounded-bl-lg;
+}
+
+tbody tr:last-child td:last-child {
+  @apply rounded-br-lg;
 }
 
 .custom th {
@@ -113,7 +174,7 @@ td {
 }
 
 .narrow img {
-  width: auto !important;
+  width: var(--screenshot-width, auto) !important;
 }
 
 .center img {

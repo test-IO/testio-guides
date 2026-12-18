@@ -22,7 +22,7 @@ Features are not executed standalone. They are always used within the scope of a
 
 ## Features and Sections
 
-Features belong to a product and can optionally be organized into sections. Sections allow you to group related features together within a product.
+Features belong to a product and can optionally be organized into sections. Sections allow you to group related features together within a product. See [Sections](/docs/api/sections) to create and manage them.
 
 - For products **without sections**, features are created directly under the product. Use `GET /products/{product_id}/features` to retrieve all features and `POST /features` to create new ones.
 - For products **with sections**, features must be associated with one or more sections. When creating a feature, provide `section_ids` to assign it to specific sections. Use `GET /products/{product_id}/sections/{section_id}/features` to retrieve features scoped to a particular section, or use `GET /products/{product_id}/features` to retrieve all features across all sections.

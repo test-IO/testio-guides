@@ -177,7 +177,7 @@ href="/docs/jira_cloud/test_io_bugs_triage"
 description="Review open Test IO Bugs from the configured Test IO Products and Sections" /%}
 
 {% quick-link title="Accept Test IO Bug" icon="shield_check"
-href="/docs/jira_cloud/accepting_bug"
+href="/docs/jira_cloud/accept_bug"
 description="Export Test IO Bug to your Jira Cloud" /%}
 
 {% quick-link title="User Stories execution" icon="shield_check"

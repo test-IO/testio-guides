@@ -1,8 +1,13 @@
+import { DocLink } from "@/components/DocLink"
 import { nodes as defaultNodes } from "@markdoc/markdoc"
 
 const nodes = {
   document: {
     render: undefined,
+  },
+  link: {
+    ...defaultNodes.link,
+    render: DocLink,
   },
   th: {
     ...defaultNodes.th,

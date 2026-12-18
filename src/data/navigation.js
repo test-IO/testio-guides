@@ -1,29 +1,65 @@
-// Keeps API Reference pages alphabetical without manual ordering.
+// Sorts links alphabetically, so new pages can be added in any order.
 const sortByTitle = (links) => [...links].sort((a, b) => a.title.localeCompare(b.title))
 
 const navigation = [
   {
     title: "API Reference",
     links: [
-      { title: "Getting Started", href: "/docs/api/getting-started" },
-      { title: "Authentication", href: "/docs/api/authentication" },
-      ...sortByTitle([
-        { title: "Products", href: "/docs/api/products" },
-        { title: "Features", href: "/docs/api/features" },
-        { title: "User Stories", href: "/docs/api/user-stories" },
-        { title: "User Story Version Executions", href: "/docs/api/user-story-version-executions" },
-        { title: "Test Environments", href: "/docs/api/test-environments" },
-        { title: "Binary Apps", href: "/docs/api/binary-apps" },
-        { title: "Exploratory Tests", href: "/docs/api/exploratory-tests" },
-        { title: "Test Templates", href: "/docs/api/test-templates" },
-        { title: "Bugs", href: "/docs/api/bugs" },
-        { title: "Custom Bug Export Connections", href: "/docs/api/connections" },
-        { title: "Bug Report Confirmations", href: "/docs/api/bug-report-confirmations" },
-        { title: "Bug Fix Confirmations", href: "/docs/api/bug-fix-confirmations" },
-        { title: "Access Claims", href: "/docs/api/access-claims" },
-        { title: "Test Cases", href: "/docs/api/test-cases" },
-        { title: "Test Case Tests", href: "/docs/api/test-case-tests" },
-      ]),
+      {
+        title: "Customer API",
+        children: [
+          { title: "Overview", href: "/docs/api/overview" },
+          { title: "Getting Started", href: "/docs/api/getting-started" },
+          { title: "Authentication", href: "/docs/api/authentication" },
+          { title: "Building Requirements", href: "/docs/api/requirements" },
+          {
+            title: "Resources",
+            defaultExpanded: true,
+            children: sortByTitle([
+              { title: "Products", href: "/docs/api/products" },
+              { title: "Sections", href: "/docs/api/sections" },
+              { title: "Features", href: "/docs/api/features" },
+              { title: "User Stories", href: "/docs/api/user-stories" },
+              {
+                title: "User Story Version Executions",
+                href: "/docs/api/user-story-version-executions",
+              },
+              { title: "Test Environments", href: "/docs/api/test-environments" },
+              { title: "Binary Apps", href: "/docs/api/binary-apps" },
+              { title: "Exploratory Tests", href: "/docs/api/exploratory-tests" },
+              { title: "Test Templates", href: "/docs/api/test-templates" },
+              { title: "Bugs", href: "/docs/api/bugs" },
+              { title: "Custom Bug Export Connections", href: "/docs/api/connections" },
+              { title: "Bug Report Confirmations", href: "/docs/api/bug-report-confirmations" },
+              { title: "Bug Fix Confirmations", href: "/docs/api/bug-fix-confirmations" },
+              { title: "Access Claims", href: "/docs/api/access-claims" },
+              { title: "Test Cases", href: "/docs/api/test-cases" },
+              { title: "Test Case Tests", href: "/docs/api/test-case-tests" },
+            ]),
+          },
+        ],
+      },
+      {
+        title: "Devices API",
+        children: [
+          { title: "Overview", href: "/docs/devices-api/overview" },
+          {
+            title: "Resources",
+            defaultExpanded: true,
+            children: sortByTitle([
+              { title: "Categories", href: "/docs/devices-api/categories" },
+              { title: "Operating Systems", href: "/docs/devices-api/operating-systems" },
+              {
+                title: "Operating System Versions",
+                href: "/docs/devices-api/operating-system-versions",
+              },
+              { title: "Browsers", href: "/docs/devices-api/browsers" },
+              { title: "Vendors", href: "/docs/devices-api/vendors" },
+              { title: "Devices", href: "/docs/devices-api/devices" },
+            ]),
+          },
+        ],
+      },
     ],
   },
 
@@ -32,14 +68,14 @@ const navigation = [
     links: [
       {
         title: "Jira Cloud Add-On",
-        href: "/docs/jira_plugins/cloud",
         children: [
+          { title: "Overview", href: "/docs/jira_plugins/cloud" },
           { title: "Installation", href: "/docs/jira_cloud/installation" },
           { title: "Authentication", href: "/docs/jira_cloud/authentication" },
           {
             title: "Configuration",
-            href: "/docs/jira_cloud/configuration",
             children: [
+              { title: "Set Up Configuration", href: "/docs/jira_cloud/configuration" },
               {
                 title: "Custom Field",
                 href: "/docs/jira_cloud/custom_field",
@@ -53,8 +89,8 @@ const navigation = [
           },
           {
             title: "Test IO Bugs: Bug Triage",
-            href: "/docs/jira_cloud/test_io_bugs_triage",
             children: [
+              { title: "Overview", href: "/docs/jira_cloud/test_io_bugs_triage" },
               { title: "Accept Test IO Bug", href: "/docs/jira_cloud/accept_bug" },
               {
                 title: "Reject Test IO Bug",
@@ -91,14 +127,14 @@ const navigation = [
       },
       {
         title: "Jira Data Center",
-        href: "/docs/jira_plugins/server",
         children: [
+          { title: "Overview", href: "/docs/jira_plugins/server" },
           { title: "Installation", href: "/docs/jira_server/installation" },
           { title: "Connection", href: "/docs/jira_server/connection" },
           {
             title: "Configuration",
-            href: "/docs/jira_server/configuration",
             children: [
+              { title: "Set Up Configuration", href: "/docs/jira_server/configuration" },
               {
                 title: "Custom Field",
                 href: "/docs/jira_server/custom_field",
@@ -115,8 +151,8 @@ const navigation = [
           { title: "Maintenance", href: "/docs/jira_server/maintenance" },
           {
             title: "Test IO Bugs: Received Bugs and All Bugs",
-            href: "/docs/jira_server/bugs_preview_modes",
             children: [
+              { title: "Overview", href: "/docs/jira_server/bugs_preview_modes" },
               { title: "Accept Test IO Bug", href: "/docs/jira_server/accept_bug" },
               { title: "Reject Test IO Bug", href: "/docs/jira_server/reject_bug" },
               {

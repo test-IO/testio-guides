@@ -65,4 +65,4 @@ In the synchronization job table, you can easily monitor the status, details, la
 
 ## Migration to Cloud Tab
 
-Support for Atlassian Server products ends on Feb. 15, 2024. [Atlassian migration guide](https://www.atlassian.com/migration/assess/journey-to-cloud) has detailed instructions on how to migrate from Server to Cloud. Find more details about migration processes [here](https://guides.test.io/docs/jira_plugins/migration_to_cloud#test-io-migration) in our Test IO Guides platform.
+Support for Atlassian Server products ended on Feb. 15, 2024. [Atlassian migration guide](https://www.atlassian.com/migration/assess/journey-to-cloud) has detailed instructions on how to migrate from Server to Cloud.

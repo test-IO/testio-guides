@@ -132,8 +132,8 @@ All attributes must be provided inside the root object `user_story`.
 
 **Request Body:**
 
-- `feature_id` (number, **required**) - ID of the feature under which the user story will be created
-- `path` (string, **required**) - Description of the user story in the form "As a <user>, I can <action>"
+- `feature_id` (number, required) - ID of the feature under which the user story will be created
+- `path` (string, required) - Description of the user story in the form "As a <user>, I can <action>"
 
 **Example Request:**
 
@@ -191,7 +191,7 @@ All attributes must be provided inside the root object `user_story`.
 
 **Request Body:**
 
-- `path` (string, **required**) - Description of the user story
+- `path` (string, required) - Description of the user story
 
 **Example Request:**
 

@@ -115,6 +115,8 @@ curl -X GET "https://api.test.io/customer/v2/products/1" \
 
 {% /code %}
 
+`sections` lists the product's sections that aren't archived. `default_section_id` is the product's default section, which exists only until the first section is created. See [Sections](/docs/api/sections).
+
 ## Create product
 
 Create a new product.
@@ -123,11 +125,11 @@ Create a new product.
 
 **Request Body:**
 
-- `product` (Product Create, required) - Product object
-  - `title` (string, required) - Title of the product
+- `product` (object, required) - Product object
+  - `title` (string, required) - Title of the product, up to 255 characters. Can't be empty or contain only spaces.
   - `description` (string, optional) - Description of the product
-  - `product_type` (ProductType, required) - Type of product. Values: `website`, `mobile_app_ios`, `mobile_app_android`, `mobile_app_windows`, `streaming_app`, `gaming`
-  - `industry` (ProductIndustry, required) - Industry of the product. Values: `retail`, `media`, `travel`, `social`, `health`, `sports`, `education`, `finance`, `games`, `other`
+  - `product_type` (string, required) - Type of product. Values: `website`, `mobile_app_ios`, `mobile_app_android`, `mobile_app_windows`, `streaming_app`, `gaming`
+  - `industry` (string, required) - Industry of the product. Values: `retail`, `media`, `travel`, `social`, `health`, `sports`, `education`, `finance`, `games`, `other`
 
 **Example Request:**
 
@@ -194,7 +196,7 @@ Update an existing product.
 
 **Request Body:**
 
-- `product` (Product Update, required) - Product object
+- `product` (object, required) - Product object
   - `description` (string, optional) - Description of the product
 
 **Example Request:**

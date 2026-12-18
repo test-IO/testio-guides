@@ -50,7 +50,7 @@ To start, you'll need to **create a configuration**. Follow these steps:
         2. Click and select the Test IO bug attributes from the provided list that you want to appear in the Jira ticket Summary.
         3. Combine the selected attributes with manually entered text for more detailed and specific information.
 
-        For more details about using the Custom field, refer to the guide [here](/docs/jira_cloud/custom_field_in_config).
+        For more details about using the Custom field, refer to the guide [here](/docs/jira_cloud/custom_field).
 
         {% screenshot src="/assets/jira_cloud/config/6.png" caption="Customize the mapping by selecting the Custom field option" /%}
 
@@ -74,7 +74,7 @@ To start, you'll need to **create a configuration**. Follow these steps:
         2. Click and select the Test IO bug attributes from the provided list that you want to appear in the Jira ticket Description.
         3. Combine the selected attributes with manually entered text for more detailed and specific information.
 
-        For more details about using the Custom field, refer to the guide [here](/docs/jira_cloud/custom_field_in_config).
+        For more details about using the Custom field, refer to the guide [here](/docs/jira_cloud/custom_field).
 
         {% screenshot src="/assets/jira_cloud/config/8.png" caption="Map Jira issue Description to Test IO bug field or Custom field" /%}
 
@@ -152,9 +152,9 @@ Once you have completed setting up the synchronization and mapping rules for the
 
 {% quick-links %}
 
-{% quick-link title="Custom Field" icon="shield_check" href="/docs/jira_cloud/custom_field_in_config" description="Configure specific Jira Fields with dynamically changing content" /%}
+{% quick-link title="Custom Field" icon="shield_check" href="/docs/jira_cloud/custom_field" description="Configure specific Jira Fields with dynamically changing content" /%}
 
-{% quick-link title="Demo Bug" icon="shield_check" href="/docs/jira_cloud/demo_bug_in_config" description="Export a sample bug to Jira Cloud and test your mapping configurations" /%}
+{% quick-link title="Demo Bug" icon="shield_check" href="/docs/jira_cloud/demo_bug" description="Export a sample bug to Jira Cloud and test your mapping configurations" /%}
 
 {% quick-link title="Advanced Integration" icon="shield_check"
 href="/docs/jira_cloud/advanced_integration"

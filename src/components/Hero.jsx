@@ -40,7 +40,7 @@ export function Hero() {
   }
 
   return (
-    <div className="overflow-hidden bg-slate-900 dark:-mt-18 dark:-mb-32 dark:pt-18 dark:pb-32 dark:lg:-mt-19 dark:lg:pt-19">
+    <div className="-mt-18 -mb-32 overflow-hidden bg-white pt-18 pb-32 lg:-mt-19 lg:pt-19 dark:bg-slate-900">
       <div className="py-16 sm:px-2 lg:relative lg:px-0 lg:py-20">
         <div className="lg:max-w-8xl mx-auto grid max-w-2xl grid-cols-1 items-start gap-x-8 gap-y-16 px-4 lg:grid-cols-2 lg:px-8 xl:gap-x-16 xl:px-12">
           <div className="relative z-10 md:text-center lg:text-left">
@@ -54,10 +54,10 @@ export function Hero() {
               priority
             />
             <div className="relative">
-              <p className="font-display inline bg-linear-to-r from-indigo-200 via-sky-400 to-indigo-200 bg-clip-text text-5xl tracking-tight text-transparent">
+              <p className="font-display inline bg-linear-to-r from-indigo-600 via-sky-500 to-indigo-600 bg-clip-text text-5xl tracking-tight text-transparent dark:from-indigo-200 dark:via-sky-400 dark:to-indigo-200">
                 Test IO Guides
               </p>
-              <p className="mt-3 text-2xl tracking-tight text-slate-400">
+              <p className="mt-3 text-2xl tracking-tight text-slate-600 dark:text-slate-400">
                 Test IO is a leading crowdtesting platform empowering companies to achieve software
                 quality by harnessing a global community of skilled testers to thoroughly assess and
                 enhance the functionality, usability, and performance of their applications.
@@ -87,7 +87,7 @@ export function Hero() {
             </div>
           </div>
           <div className="relative lg:static xl:pl-10">
-            <div className="absolute inset-x-[-50vw] -top-32 -bottom-48 mask-[linear-gradient(transparent,white,white)] lg:-top-32 lg:right-0 lg:-bottom-32 lg:left-[calc(50%+14rem)] lg:mask-none dark:mask-[linear-gradient(transparent,white,transparent)] lg:dark:mask-[linear-gradient(white,white,transparent)]">
+            <div className="absolute inset-x-[-50vw] -top-32 -bottom-48 mask-[linear-gradient(transparent,white,transparent)] lg:-top-32 lg:right-0 lg:-bottom-32 lg:left-[calc(50%+14rem)] lg:mask-[linear-gradient(white,white,transparent)]">
               <HeroBackground className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 lg:left-0 lg:translate-x-0 lg:translate-y-[-60%]" />
             </div>
             <div className="pointer-events-none relative">
@@ -108,8 +108,8 @@ export function Hero() {
                 unoptimized
                 priority
               />
-              <div className="absolute inset-0 rounded-2xl bg-linear-to-tr from-sky-300 via-sky-300/70 to-blue-300 opacity-10 blur-lg" />
-              <div className="absolute inset-0 rounded-2xl bg-linear-to-tr from-sky-300 via-sky-300/70 to-blue-300 opacity-10" />
+              <div className="absolute inset-0 hidden rounded-2xl bg-linear-to-tr from-sky-300 via-sky-300/70 to-blue-300 opacity-10 blur-lg dark:block" />
+              <div className="absolute inset-0 hidden rounded-2xl bg-linear-to-tr from-sky-300 via-sky-300/70 to-blue-300 opacity-10 dark:block" />
             </div>
             <div className="relative z-10">
               <CodeSample />
@@ -123,7 +123,7 @@ export function Hero() {
 
 function CodeSample() {
   const [selectedLanguage, setSelectedLanguage] = useState("javascript")
-  const codeStyle = useSyntaxHighlighterStyle(true) // Force dark theme
+  const codeStyle = useSyntaxHighlighterStyle()
 
   const codeSnippets = {
     javascript: `const response = await fetch(
@@ -245,14 +245,14 @@ func main() {
             "features":      []map[string]int{{"id": 456}},
         },
     }
-    
+
     jsonData, _ := json.Marshal(data)
     req, _ := http.NewRequest("POST",
         "https://api.test.io/customer/v2/products/1/exploratory_tests",
         bytes.NewBuffer(jsonData))
     req.Header.Set("Authorization", "Token YOUR_API_TOKEN")
     req.Header.Set("Content-Type", "application/json")
-    
+
     client := &http.Client{}
     resp, _ := client.Do(req)
     defer resp.Body.Close()
@@ -274,12 +274,12 @@ func main() {
     <div className="relative mt-8 w-full lg:mt-12">
       <div className="w-full">
         {/* Window frame with traffic lights */}
-        <div className="relative min-h-[280px] w-full rounded-lg border border-sky-500/30 bg-linear-to-r from-slate-950 to-slate-900 shadow-[0_0_25px_rgba(56,189,248,0.2),0_0_50px_rgba(56,189,248,0.1)] backdrop-blur-xs">
+        <div className="relative min-h-[280px] w-full rounded-xl border border-transparent bg-[#011627] shadow-lg backdrop-blur-xs dark:rounded-lg dark:border-sky-500/30 dark:bg-linear-to-r dark:from-slate-950 dark:to-slate-900 dark:shadow-[0_0_25px_rgba(56,189,248,0.2),0_0_50px_rgba(56,189,248,0.1)]">
           {/* Top highlight */}
-          <div className="absolute inset-x-0 top-0 h-px rounded-t-lg bg-linear-to-r from-transparent via-sky-400/60 to-transparent" />
+          <div className="absolute inset-x-0 top-0 hidden h-px rounded-t-lg bg-linear-to-r from-transparent via-sky-400/60 to-transparent dark:block" />
 
           {/* Traffic lights container */}
-          <div className="flex items-center gap-2 rounded-t-lg border-b border-slate-700/50 bg-slate-800/30 px-4 py-3">
+          <div className="flex items-center gap-2 rounded-t-xl border-b border-slate-700/50 bg-slate-800/30 px-4 py-3 dark:rounded-t-lg">
             <TrafficLightsIcon className="h-3.5 w-auto stroke-slate-400/80" />
             <div className="flex-1" />
           </div>
@@ -314,11 +314,11 @@ func main() {
           </div>
 
           {/* Code content area */}
-          <div className="relative overflow-hidden rounded-b-lg">
+          <div className="relative overflow-hidden rounded-b-xl dark:rounded-b-lg">
             {/* Bottom highlight */}
-            <div className="absolute inset-x-0 bottom-0 z-10 h-px rounded-b-lg bg-linear-to-r from-transparent via-sky-400/60 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 z-10 hidden h-px rounded-b-lg bg-linear-to-r from-transparent via-sky-400/60 to-transparent dark:block" />
 
-            <div className="min-h-[200px] w-full max-w-full overflow-x-auto [&_code]:whitespace-pre! [&_pre]:overflow-x-auto! [&_pre]:whitespace-pre! [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-600/50 [&::-webkit-scrollbar-track]:bg-slate-800/50">
+            <div className="min-h-[200px] w-full max-w-full overflow-x-auto [&_code]:rounded-none [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:whitespace-pre! [&_pre]:overflow-x-auto! [&_pre]:whitespace-pre! [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-600/50 [&::-webkit-scrollbar-track]:bg-slate-800/50">
               {Object.keys(codeStyle).length > 0 && (
                 <ReactSyntaxHighlighter
                   language={selectedLanguage === "bash" ? "bash" : selectedLanguage}

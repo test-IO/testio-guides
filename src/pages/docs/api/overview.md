@@ -1,5 +1,6 @@
 ---
-title: API Overview
+title: Overview
+pageTitle: Customer API Overview - Docs
 description: Introduction to the Customer API V2
 ---
 
@@ -29,22 +30,26 @@ For detailed authentication information, see the [Authentication](/docs/api/auth
 
 ## Resources
 
-The API provides access to the following resources:
+| Resource                                                                 | Description                                                                                 |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| [Access Claims](/docs/api/access-claims)                                 | Test accounts that let testers log in to password-protected pages during a test             |
+| [Binary Apps](/docs/api/binary-apps)                                     | Mobile app files, such as `.ipa` or `.apk`, that testers install for a test                 |
+| [Bug Fix Confirmations](/docs/api/bug-fix-confirmations)                 | Ask testers to verify that bugs are fixed, for up to 50 bugs in one call                    |
+| [Bug Report Confirmations](/docs/api/bug-report-confirmations)           | Ask testers for more details about the bugs they reported                                   |
+| [Bugs](/docs/api/bugs)                                                   | Bugs that testers report. Search them, accept or reject them, and mark them as fixed        |
+| [Custom Bug Export Connections](/docs/api/connections)                   | Send exported bugs to your own HTTPS endpoint, to connect any bug tracker                   |
+| [Exploratory Tests](/docs/api/exploratory-tests)                         | Tests in which testers explore your product and report bugs. Create, launch, and rerun them |
+| [Features](/docs/api/features)                                           | Areas of your product to test, with instructions on how to find them                        |
+| [Products](/docs/api/products)                                           | The websites and apps you test                                                              |
+| [Sections](/docs/api/sections)                                           | Parts of a product that you test separately, each with its own features, tests, and bugs    |
+| [Test Case Tests](/docs/api/test-case-tests)                             | Tests in which testers run your test cases                                                  |
+| [Test Cases](/docs/api/test-cases)                                       | Step-by-step checks for testers to follow. Create them in bulk                              |
+| [Test Environments](/docs/api/test-environments)                         | Where testers access your product: a URL or an app, plus any login details                  |
+| [Test Templates](/docs/api/test-templates)                               | Saved test setups to reuse when you create a test                                           |
+| [User Stories](/docs/api/user-stories)                                   | Expected behavior, from a user's point of view, that testers confirm                        |
+| [User Story Version Executions](/docs/api/user-story-version-executions) | Results of testers checking your user stories, such as passed, failed, or blocked           |
 
-- **[Binary Apps](/docs/api/binary-apps)** - Upload and manage binary application files
-- **[Connections](/docs/api/connections)** - Manage connections
-- **[User Stories](/docs/api/user-stories)** - Create and manage user stories
-- **[User Story Version Executions](/docs/api/user-story-version-executions)** - List execution results for user stories
-- **[Features](/docs/api/features)** - List and create features
-- **[Bugs](/docs/api/bugs)** - Fetch, search, and manage bugs
-- **[Exploratory Tests](/docs/api/exploratory-tests)** - Create and manage exploratory tests
-- **[Test Cases](/docs/api/test-cases)** - Create test cases
-- **[Products](/docs/api/products)** - Manage products
-- **[Test Case Tests](/docs/api/test-case-tests)** - Create test case tests
-- **[Test Environments](/docs/api/test-environments)** - Manage test environments
-- **[Test Templates](/docs/api/test-templates)** - List test templates
-- **[Bug Report Confirmations](/docs/api/bug-report-confirmations)** - Create bug report confirmations
-- **[Access Claims](/docs/api/access-claims)** - Create and manage access claims groups and test accounts
+To choose the devices, operating systems, and browsers for a test or confirmation, see [Building Requirements](/docs/api/requirements).
 
 ## Response Format
 
